@@ -108,7 +108,7 @@ nav a[aria-current]{color:var(--gold2);border-color:var(--gold)}
 nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 </style>
 <nav aria-label="Sections"><div class="row" id="tabs">
- <a href="#live">Live</a><a href="#gotw">Game of the week</a><a href="#throne">The throne</a><a href="#week">This week</a><a href="#standings">Standings</a><a href="#history">History</a><a href="#managers">Managers</a><a href="#records">Records</a><a href="#sacko">The Sacko</a><a href="#draft">Draft</a><a href="#money">Rules &amp; money</a>
+ <a href="#live">Live</a><a href="#gotw">Game of the week</a><a href="#throne">The throne</a><a href="#week">This week</a><a href="#standings">Standings</a><a href="#history">History</a><a href="#managers">Managers</a><a href="#records">Records</a><a href="#sacko">The Sacko</a><a href="#draft">Draft</a><a href="#winnings">Winnings</a><a href="#rules">Rules</a>
 </div></nav>
 
 <style>
@@ -177,6 +177,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .rk{margin:14px 0 0;padding-left:1.6em;font-weight:700}.rk li{padding:2px 0}
 .nb{margin:0 0 8px;font-size:15px}.nb span{color:var(--mute);font-weight:700;display:inline-block;min-width:7.5em}
 .dl{list-style:none;padding:0;margin:8px 0 0;font-size:15px}.dl li{padding:4px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.dl.fx li>span:first-child{flex:none;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{background:var(--bg);border-radius:8px;padding:2px 9px;font-size:14px}
 .chips span.w{background:var(--brass);color:#2a1a08}
 .pt{background:var(--band);border-radius:14px;padding:16px 18px;margin:0 0 18px;max-width:780px}
@@ -224,6 +225,7 @@ const rec = x => `${x.w}-${x.l}${x.t ? '-' + x.t : ''}`;
 const pct = x => { const g = x.w + x.l + x.t; return g ? ((x.w + x.t / 2) / g * 100).toFixed(1) + '%' : '–'; };
 const bars = (rows, cls = '', fmt = v => v) => { const mx = Math.max(1, ...rows.map(r => r[1])); return `<div class="bars ${cls}">${rows.map(([h, v]) => `<div><span>${h}</span><i style="width:${v / mx * 100}%"></i><span>${fmt(v)}</span></div>`).join('')}</div>`; };
 const usd = v => v == null ? 'Not set' : v === 'rest' ? 'The rest of the pot' : '$' + Number(v).toLocaleString(undefined, {maximumFractionDigits: 2});
+const PAY = [['champion', 'Shiva champion'], ['runner_up', 'Runner-up'], ['third', 'Third place'], ['regular_season_champ', 'Regular season champion'], ['most_points', 'Most regular-season points'], ['weekly_high', 'Weekly high score, regular season'], ['rivalry_2_wins', 'Rivalry: win 2 of 3'], ['rivalry_sweep', 'Rivalry: sweep all 3']];
 const pic = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
 const runs = ts => ts.reduce((o, t) => { const l = o.at(-1); if (l && l.name === t.name && l.b === t.season - 1) l.b = t.season; else o.push({name: t.name, a: t.season, b: t.season}); return o; }, []);
 const body = t => esc(t).split(/\n\s*\n/).map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('');
@@ -341,21 +343,33 @@ const V = {
    ${retro.length ? `<h3 style="margin-top:28px">Every draft, graded in hindsight</h3><div style="margin-top:12px">${retro.map(postCard).join('')}</div>` : ''}
    ${D.classes.length ? `<h3 style="margin-top:28px">Best and worst draft classes</h3><ul class="list" style="margin-top:10px">${D.classes.map(k => `<li><span class="yr">${k.season}</span><span>Best: ${pn(k.best.pid, {plain: 1})} (${f1(k.best.pts)})<br>Worst: ${pn(k.worst.pid, {plain: 1})} (${f1(k.worst.pts)})</span><span class="v"></span></li>`).join('')}</ul>` : ''}`;
  },
- money() {
+ rules() {
+  const L = S.league, M = S.money || {}, P = M.payouts || {};
+  const regEnd = L.playoff_start_week - 1, rounds = L.end_week - L.playoff_start_week + 1, byes = L.playoff_teams < 2 ** rounds;
+  const lineup = (L.slots || []).map(x => x === 'W/R/T' ? 'Flex (W/R/T)' : x === 'W/R' ? 'Flex (W/R)' : x === 'W/T' ? 'Flex (W/T)' : x === 'Q/W/R/T' ? 'Superflex' : x).join(', ');
+  const fmt = [['Managers', `${L.num_teams || S.standings.length}`], ['Regular season', `Weeks ${L.start_week || 1}–${regEnd}`],
+    ['Playoffs', `${L.playoff_teams} teams, weeks ${L.playoff_start_week}–${L.end_week}${byes ? ', top seeds get byes' : ', no byes'}`],
+    ['The Shiva', 'Goes to the playoff champion'], ['The Sacko', `Last place when the regular season ends. No losers bracket.`],
+    ['Rivalries', `Your week ${(M.rivalry_weeks || [1])[0]} opponent, again in weeks ${(M.rivalry_weeks || []).slice(1).join(' and ')}`]]
+    .concat(lineup ? [['Starting lineup', lineup]] : []);
+  return `<h2>Rules</h2><p class="lead">How The Shiva Bowl works. The format and lineup come straight from the league's Yahoo settings.</p>
+   <div class="cols" style="margin-top:0"><div><h3>League format</h3><ul class="dl fx" style="margin-top:10px">${fmt.map(([a, b]) => `<li><span>${a}</span><b style="text-align:right">${esc(b)}</b></li>`).join('')}</ul></div>
+   <div><h3>Payouts</h3><ul class="dl fx" style="margin-top:10px">${M.buy_in != null ? `<li><span>Buy-in</span><b>${usd(M.buy_in)}</b></li><li><span>The pot (${S.standings.length} managers)</span><b>${usd(M.buy_in * S.standings.length)}</b></li>` : ''}${PAY.map(([k, t]) => `<li><span>${t}</span><b>${usd(P[k])}</b></li>`).join('')}</ul></div></div>
+   ${M.punishment ? `<section class="card" style="background:#3a2a1c;margin-top:28px;max-width:780px"><span class="k">The Sacko punishment</span><p style="margin:6px 0 0;font-size:18px">${esc(M.punishment)}</p></section>` : ''}
+   ${(M.rules || []).length ? `<h3 style="margin-top:28px">House rules</h3><ul style="max-width:70ch">${M.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}`;
+ },
+ winnings() {
   const M = S.money;
-  if (!M) return '<h2>Rules &amp; money</h2><p class="empty">No money settings yet.</p>';
+  if (!M) return '<h2>Winnings</h2><p class="empty">No money settings yet.</p>';
   const P = M.payouts || {}, c = M.current;
-  const L = [['champion', 'Shiva champion'], ['runner_up', 'Runner-up'], ['third', 'Third place'], ['regular_season_champ', 'Regular season champion'], ['most_points', 'Most regular-season points'], ['weekly_high', 'Weekly high score, weeks 1–14'], ['rivalry_2_wins', 'Rivalry: win 2 of 3'], ['rivalry_sweep', 'Rivalry: sweep all 3']];
   const rv = r => `<li style="grid-template-columns:minmax(0,1fr) auto"><span>${pn(r.pids[0], {plain: 1})} vs ${pn(r.pids[1], {plain: 1})}<div class="chips">${r.results.map(x => `<span class="${x.winner ? 'w' : ''}">Wk ${x.week}: ${x.winner ? esc(P2(x.winner)) : x.met ? 'to play' : 'not matched'}</span>`).join('')}</div></span><span class="v">${{sweep: 'Sweep: ' + esc(P2(r.leader)), won: esc(P2(r.leader)) + ' wins it', clinched: esc(P2(r.leader)) + ' clinched', open: 'Open'}[r.status]}</span></li>`;
-  return `<h2>Rules &amp; money</h2><p class="lead">Money is tracked from ${esc(M.since)} on. Payouts from earlier seasons weren't recorded, but every champion and every final standing back to ${esc(S.league.first_season)} is in History.</p>
-   <div class="cols" style="margin-top:0"><div><h3>Payouts</h3><ul class="dl" style="margin-top:10px">${M.buy_in != null ? `<li><span>Buy-in</span><b>${usd(M.buy_in)}</b></li><li><span>The pot (${S.standings.length} managers)</span><b>${usd(M.buy_in * S.standings.length)}</b></li>` : ''}${L.map(([k, t]) => `<li><span>${t}</span><b>${usd(P[k])}</b></li>`).join('')}</ul></div>
-   ${c && c.earnings.length ? `<div><h3>${c.season} earnings so far</h3>${bars(c.earnings.map(r => [pn(r.pid, {plain: 1}), r.total]), '', usd)}</div>` : ''}</div>
+  return `<h2>Winnings</h2><p class="lead">Who's taking money home, worked out from Yahoo. Money is tracked from ${esc(M.since)} on; payouts from earlier seasons weren't recorded, but every champion and final standing back to ${esc(S.league.first_season)} is in History. The prize amounts are on the Rules tab.</p>
+   ${c && c.earnings.length ? `<h3>${c.season} earnings so far</h3>${bars(c.earnings.map(r => [pn(r.pid, {plain: 1}), r.total]), '', usd)}` : `<p class="empty">No money won yet this season.</p>`}
    ${c && c.prizes.length ? `<h3 style="margin-top:28px">Prizes decided</h3><ul class="dl" style="max-width:780px">${c.prizes.map(x => `<li><span>${esc(x.label)}: ${x.pids.map(id => pn(id, {plain: 1})).join(', ')} <span class="team">${esc(x.detail)}</span></span><b>${usd(x.amount)}</b></li>`).join('')}</ul>` : ''}
    ${c && c.rivalries.length ? `<h3 style="margin-top:28px">Rivalries, weeks ${M.rivalry_weeks.join(', ')}</h3><ul class="list" style="margin-top:10px;max-width:780px">${c.rivalries.map(rv).join('')}</ul>` : ''}
    ${c && c.weekly.length ? `<h3 style="margin-top:28px">Weekly high scores</h3><ul class="list" style="margin-top:10px;max-width:780px">${c.weekly.map(w => `<li><span class="yr">W${w.week}</span><span>${w.pids.map(id => pn(id, {plain: 1})).join(', ')}${w.pids.length > 1 ? ' <span class="team">(split)</span>' : ''}</span><span class="v">${f1(w.pts)}</span></li>`).join('')}</ul>` : ''}
    ${M.all_time.length && S.seasons.filter(x => x.season >= M.since).length > 1 ? `<h3 style="margin-top:28px">All-time earnings since ${esc(M.since)}</h3>${bars(M.all_time.map(r => [pn(r.pid, {plain: 1}), r.total]), '', usd)}` : ''}
-   ${M.punishment ? `<section class="card" style="background:#3a2a1c;margin-top:28px;max-width:780px"><span class="k">The punishment</span><p style="margin:6px 0 0;font-size:18px">${esc(M.punishment)}</p></section>` : ''}
-   ${M.rules.length ? `<h3 style="margin-top:28px">League rules</h3><ul style="max-width:70ch">${M.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}`;
+`;
  },
  sacko() {
   const sk = S.seasons.filter(s => s.sacko), last = sk[0];
@@ -370,10 +384,10 @@ const V = {
 
 // tab order follows the calendar: regular season, playoffs, then the off-season after the title game
 const ORDER = {
-  preseason: ['live', 'draft', 'gotw', 'week', 'money', 'throne', 'sacko', 'history', 'records', 'managers'],
-  regular: ['live', 'week', 'gotw', 'standings', 'money', 'sacko', 'throne', 'managers', 'history', 'draft', 'records'],
-  playoffs: ['live', 'week', 'gotw', 'throne', 'sacko', 'money', 'standings', 'history', 'managers', 'draft', 'records'],
-  offseason: ['live', 'throne', 'sacko', 'money', 'history', 'records', 'draft', 'managers', 'standings']
+  preseason: ['live', 'draft', 'gotw', 'week', 'rules', 'winnings', 'throne', 'sacko', 'history', 'records', 'managers'],
+  regular: ['live', 'week', 'gotw', 'standings', 'winnings', 'sacko', 'throne', 'managers', 'history', 'records', 'draft', 'rules'],
+  playoffs: ['live', 'week', 'gotw', 'throne', 'sacko', 'winnings', 'standings', 'history', 'managers', 'records', 'draft', 'rules'],
+  offseason: ['live', 'throne', 'sacko', 'winnings', 'history', 'records', 'draft', 'managers', 'standings', 'rules']
 };
 const phase = () => S.league.finished ? 'offseason' : S.league.preseason ? 'preseason' : S.league.week >= S.league.playoff_start_week ? 'playoffs' : 'regular';
 const arrange = () => {
