@@ -1,0 +1,52 @@
+name: Update Shiva Bowl
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: shiva-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unlock the Yahoo sign-in
+        env:
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+        run: |
+          if [ ! -f data/yahoo_token.enc ]; then echo "Run Connect Yahoo first."; exit 1; fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -in data/yahoo_token.enc -out "$RUNNER_TEMP/token.json" -pass env:YAHOO_CLIENT_SECRET
+      - name: Unlock manager photos
+        env:
+          PHOTO_KEY: ${{ secrets.PHOTO_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/photos"
+          if [ -n "$PHOTO_KEY" ] && [ -f photos/photos.tar.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -in photos/photos.tar.enc -pass env:PHOTO_KEY | tar -C "$RUNNER_TEMP/photos" -xf -
+          fi
+      - name: Pull Yahoo data and write posts
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PHOTO_DIR: ${{ runner.temp }}/photos
+          YAHOO_LEAGUE_ID: ${{ vars.YAHOO_LEAGUE_ID }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: python3 scripts/shiva.py update "$RUNNER_TEMP/token.json"
+      - name: Save changes
+        env:
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+        run: |
+          if [ -f "$RUNNER_TEMP/token.json.rotated" ]; then
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/token.json" -out data/yahoo_token.enc -pass env:YAHOO_CLIENT_SECRET
+          fi
+          date -u +%G-W%V > data/heartbeat.txt
+          git config user.name "shiva-bot"
+          git config user.email "shiva-bot@users.noreply.github.com"
+          git add data index.html
+          git diff --cached --quiet || { git commit -m "Shiva Bowl update"; git pull --rebase; git push; }

@@ -1,0 +1,39 @@
+name: Primetime live
+on:
+  schedule:
+    - cron: "*/10 16-23,0-6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: shiva-update
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unlock the Yahoo sign-in
+        env:
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+        run: |
+          if [ ! -f data/yahoo_token.enc ]; then exit 0; fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -in data/yahoo_token.enc -out "$RUNNER_TEMP/token.json" -pass env:YAHOO_CLIENT_SECRET
+      - name: Refresh primetime boxes
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+        run: |
+          if [ -f "$RUNNER_TEMP/token.json" ]; then python3 scripts/shiva.py live "$RUNNER_TEMP/token.json"; fi
+      - name: Save changes
+        env:
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+        run: |
+          if [ -f "$RUNNER_TEMP/token.json.rotated" ]; then
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/token.json" -out data/yahoo_token.enc -pass env:YAHOO_CLIENT_SECRET
+          fi
+          git config user.name "shiva-bot"
+          git config user.email "shiva-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || { git commit -m "Primetime update"; git pull --rebase; git push; }

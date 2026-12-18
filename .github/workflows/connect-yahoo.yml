@@ -1,0 +1,29 @@
+name: Connect Yahoo
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Leave blank the first time to get the Yahoo sign-in link. Second time: paste the whole address you landed on."
+        required: false
+permissions:
+  contents: write
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign-in link, or save the sign-in
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+          CODE: ${{ github.event.inputs.code }}
+        run: |
+          if [ -z "$CODE" ]; then python3 scripts/shiva.py auth-url; exit 0; fi
+          echo "::add-mask::$CODE"
+          python3 scripts/shiva.py exchange "$CODE" "$RUNNER_TEMP/token.json"
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/token.json" -out data/yahoo_token.enc -pass env:YAHOO_CLIENT_SECRET
+          git config user.name "shiva-bot"
+          git config user.email "shiva-bot@users.noreply.github.com"
+          git add data/yahoo_token.enc
+          git commit -m "Connect Yahoo"
+          git push
