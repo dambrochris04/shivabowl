@@ -1,0 +1,17 @@
+{
+ "_how": "History follows each Yahoo account. 'match' takes this season's Yahoo team name or Yahoo nickname (case and punctuation don't matter), a Yahoo guid, or season:team_id from managers_found.json for a departed manager. 'notes' is material for the AI writers. Photo files in photos/ are named after 'name'.",
+ "people": [
+  {"name": "Dambro", "match": ["Mayes room", "DAYUMbro"], "notes": "Commissioner of every league the group plays in. Engaged to Hailey. Saints fan."},
+  {"name": "Hailey", "match": ["Serving punt", "Hailey"], "notes": "Engaged to Dambro. Her mood rises and falls with the LA Rams, and she drafts every Rams player she can."},
+  {"name": "Jason", "match": ["New name incoming", "Jason"], "notes": "Talks trash to everyone and is convinced he's always right. Actually a great golfer, but the group loves telling him he's bad at golf. Lions fan."},
+  {"name": "Llorente", "match": ["El cubano", "Llorente"], "notes": "Oldest guy in the league. Short, Cuban and loaded. Dolphins fan."},
+  {"name": "TY", "match": ["Bills hoodie sleeves", "TY"], "notes": "Legend has it his wife yelled at him to get off his video games while her friends were over, and the whole group heard it. Can't shotgun a beer. Patriots fan."},
+  {"name": "Luke", "match": ["Dambro's daddy vol 9", "Luke"], "notes": "Biggest nerd in the group and also makes the most money. Lives and dies by Reddit. Huge Dota fan. Patriots fan."},
+  {"name": "JP", "match": ["Amon-ra dogging your mom", "JP"], "notes": "Never texts anyone back; a literal ghost. Usually good at fantasy but has been bad this year. Has wrecked a lot of cars. Panthers fan."},
+  {"name": "Chandler", "match": ["Judkins jury and executioner", "Chandler"], "notes": "Always has a drink in hand. Best golfer in the group but always loses when paired with Bryce. Bryce rage-baits him constantly. Bears fan."},
+  {"name": "Matt", "match": ["Golden showers", "Matthew", "Matt"], "notes": "Got a girlfriend and ghosted everyone. Massive Duke fan. Loves the Panthers."},
+  {"name": "Walton", "match": ["Deshaun's massage parlor", "Walton", "Jordan"], "notes": "The only place anyone sees him is one bar downtown. Possibly the worst fantasy manager in the league. Commanders fan."},
+  {"name": "Bryce", "match": ["Go buc yourself", "Bryce"], "notes": "The only single guy in the league. Rage-baits Chandler all the time. Bucs fan."},
+  {"name": "John", "match": ["Dambro's illegitimate son", "John"], "notes": "New guy in the league. Family man who is always out to sabotage the commissioner. California sports fan who hates LeBron James."}
+ ]
+}

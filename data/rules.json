@@ -1,0 +1,22 @@
+{
+ "_how": "Money is tracked from money_since on. Amounts are dollars (numbers). champion can be a number or \"rest\" (the pool left after every other payout). Leave anything you don't use as null. rivalry_weeks: your week-1 opponent is your rival, and you meet again in the other weeks listed.",
+ "money_since": 2026,
+ "buy_in": 55,
+ "payouts": {
+  "champion": "rest",
+  "runner_up": 55,
+  "third": 20,
+  "regular_season_champ": 25,
+  "most_points": 25,
+  "weekly_high": 5,
+  "rivalry_2_wins": 5,
+  "rivalry_sweep": 10
+ },
+ "rivalry_weeks": [
+  1,
+  7,
+  14
+ ],
+ "punishment": "",
+ "rules": []
+}

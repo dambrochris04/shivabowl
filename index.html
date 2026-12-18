@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shiva Bowl</title>
+<meta name="claude:search" content="League website for a long-running fantasy football league whose champion wins the Shiva and whose last-place finisher gets the Sacko. Visitors read illustrated trash-talk posts, follow live matchups and standings, and browse a decade of champions, records and manager history. Trophy-room look in walnut and brass with engraved serif headlines and nameplates for champions.">
+<meta name="theme-color" content="#14100c">
+<meta property="og:title" content="The Shiva Bowl">
+<meta property="og:description" content="Trash talk, the Shiva, the Sacko and a decade of league history.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Shiva Bowl">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14100c;--band:#1e1711;--card:#271e16;--line:#3e3125;--ink:#f1e8d6;--mute:#bba98f;--gold:#d2a94f;--gold2:#f2d68f;--mud:#8b6a44;--hot:#e0563b;--brass:linear-gradient(135deg,#f3dc9a 0%,#d2a94f 42%,#a57a33 100%);--plate:inset 0 0 0 1px rgba(255,236,190,.55),inset 0 0 0 5px rgba(80,52,18,.22),0 6px 18px rgba(0,0,0,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,'Times New Roman',serif;font-weight:700;line-height:1.08;margin:0}
+h2::after{content:"";display:block;width:72px;height:2px;margin-top:12px;background:var(--brass)}
+.post h3::after,.throne h2::after,.card h3::after{display:none}
+h2{font-size:clamp(30px,5vw,46px)}h3{font-size:24px}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.k{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(ellipse 55% 85% at 76% 28%,#4a3522 0%,var(--bg) 72%);padding-bottom:0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(44px,8.5vw,92px);font-weight:800;color:var(--gold2);text-shadow:0 2px 0 #000,0 0 30px rgba(210,169,79,.25)}
+.hero h1::after{display:none}
+.meta{margin:10px 0 26px;color:var(--mute);font-size:18px}
+.reign{background:var(--brass);box-shadow:var(--plate);color:#2a1a08;text-shadow:0 1px 0 rgba(255,240,200,.45);border-radius:14px;padding:18px 20px;margin-bottom:clamp(24px,4vw,48px)}
+.reign .k{color:#5a3d17}
+.reign b{display:block;font-family:Cinzel,'Times New Roman',serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05}
+.reign p{margin:4px 0 0;font-weight:600}
+.trophy{width:100%;max-height:440px;display:block}
+.hero.photo{background:linear-gradient(90deg,rgba(20,16,12,.94) 0%,rgba(20,16,12,.72) 38%,rgba(20,16,12,.15) 70%,rgba(20,16,12,.35) 100%),var(--hp) center right/cover no-repeat;min-height:min(78vh,620px);display:flex;align-items:flex-end}
+.hero.photo .wrap{grid-template-columns:minmax(0,1fr);width:100%}
+.hero.photo .wrap>div{max-width:560px}
+.hero.photo .trophy{display:none}
+@media(max-width:720px){.hero.photo{background:linear-gradient(0deg,rgba(20,16,12,.97) 0%,rgba(20,16,12,.8) 45%,rgba(20,16,12,.1) 75%),var(--hp) 65% top/cover no-repeat;min-height:640px}}
+.sample{background:var(--hot);color:#1a0b10;font-weight:700;text-align:center;padding:8px 16px;font-size:15px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.trophy{max-height:280px;order:-1}}
+</style>
+<div id="sample" class="sample" hidden>Sample league data until Yahoo connects. Your real Shiva Bowl history fills in after the first update.</div>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>The Shiva Bowl</h1>
+   <div class="meta" id="meta">Loading the league…</div>
+   <div class="reign" id="reign"><span class="k">All hail the keeper of the Shiva</span><b id="king">…</b><p id="kingline"></p></div>
+  </div>
+  <svg class="trophy" viewBox="0 0 400 440" role="img" aria-label="The Shiva trophy">
+   <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e2a4"/><stop offset=".45" stop-color="#d2a94f"/><stop offset="1" stop-color="#8a6024"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b3a22"/><stop offset="1" stop-color="#3b1d10"/></linearGradient>
+   </defs>
+   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+   <rect x="24" y="10" width="352" height="420" rx="6" fill="#1b130d" stroke="#5a4128" stroke-width="10"/>
+   <rect x="34" y="20" width="332" height="400" fill="#120c08"/>
+   <path d="M150 20h100l110 400H40z" fill="url(#beam)"/>
+   <rect x="34" y="20" width="332" height="400" fill="url(#glass)"/>
+   <path d="M60 20l60 0-40 400H20z" fill="#fff" opacity=".04"/>
+   <ellipse cx="200" cy="428" rx="150" ry="12" fill="#0d0508" opacity=".7"/>
+   <g>
+    <path d="M150 40l14 24 18-20 18 22 18-22 18 20 14-24-6 42h-88z" fill="url(#gold)"/>
+    <circle cx="150" cy="38" r="6" fill="var(--gold2)"/><circle cx="200" cy="40" r="7" fill="#b3261e"/><circle cx="250" cy="38" r="6" fill="var(--gold2)"/>
+   </g>
+   <path d="M118 104c-44 0-56 70-4 92" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+   <path d="M282 104c44 0 56 70 4 92" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+   <path d="M106 96h188c0 86-34 140-94 150-60-10-94-64-94-150z" fill="url(#gold)"/>
+   <path d="M126 104c4 58 24 102 58 124-46-6-66-58-70-124z" fill="#fff3c4" opacity=".55"/>
+   <ellipse cx="200" cy="96" rx="94" ry="12" fill="#9c6414"/>
+   <path d="M186 246h28l6 56h-40z" fill="url(#gold)"/>
+   <path d="M150 300h100l10 22H140z" fill="url(#gold)"/>
+   <path d="M108 322h184v46H108z" fill="url(#wood)"/>
+   <path d="M88 368h224v52H88z" fill="url(#wood)"/>
+   <path d="M88 368h224v6H88z" fill="#8a4c2c"/>
+   <rect x="128" y="380" width="144" height="30" rx="3" fill="url(#gold)"/>
+   <text id="plate" x="200" y="401" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#3a1e06">THE SHIVA</text>
+   <text id="plate2" x="200" y="352" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="16" fill="#f4d9a8"></text>
+  </svg>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:16px;padding:12px 14px;min-height:48px;color:var(--mute);border-bottom:3px solid transparent}
+nav a[hidden]{display:none}
+nav a[aria-current]{color:var(--gold2);border-color:var(--gold)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+</style>
+<nav aria-label="Sections"><div class="row" id="tabs">
+ <a href="#live">Live</a><a href="#gotw">Game of the week</a><a href="#throne">The throne</a><a href="#week">This week</a><a href="#standings">Standings</a><a href="#history">History</a><a href="#managers">Managers</a><a href="#records">Records</a><a href="#sacko">The Sacko</a><a href="#draft">Draft</a><a href="#money">Rules &amp; money</a>
+</div></nav>
+
+<style>
+main{min-height:60vh}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.lead{color:var(--mute);margin:8px 0 24px;max-width:70ch}
+.post{max-width:780px;margin:0 0 18px}
+.post h3{font-size:clamp(26px,4vw,34px);margin:6px 0 8px}
+.post .t{font-size:18px;margin:0}
+.post img{display:block;width:100%;border-radius:10px;margin:10px 0 12px;aspect-ratio:3/2;object-fit:cover;background:var(--bg)}
+.throne .wrapx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:center}
+.throne .wrapx img{width:100%;border-radius:14px;display:block}
+@media(max-width:720px){.throne .wrapx{grid-template-columns:1fr}}
+.post .b p{margin:14px 0 0;max-width:68ch}
+.post.decree,.post.coronation{background:var(--brass);box-shadow:var(--plate);color:#2a1a08;text-shadow:0 1px 0 rgba(255,240,200,.45)}.post.decree .k,.post.coronation .k{color:#5a3d17}
+.post.sacko,.post.sacko-final{background:#3a2a1c}
+.post.coronation h3{font-size:clamp(32px,5vw,46px)}
+button{font:700 16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:12px}
+.decree button,.coronation button{background:#2a1206;color:var(--gold)}
+.pn{text-decoration:none;font-weight:700;white-space:nowrap}
+.pn:hover{text-decoration:underline}
+.crown{display:inline-block;width:1.05em;height:.8em;vertical-align:-.05em;margin-right:4px}
+.chip{display:inline-block;font:700 13px Manrope,system-ui,sans-serif;padding:1px 7px;border-radius:999px;margin-left:5px;vertical-align:.12em}
+.chip.s{background:var(--brass);color:#2a1a08}.chip.m{background:var(--mud);color:#1a0b10}
+.big{font-family:Cinzel,'Times New Roman',serif;font-size:clamp(34px,6vw,52px);line-height:1}
+.team{color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse}
+th{font:700 15px Manrope,system-ui,sans-serif;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.lead1 td{color:var(--gold)}
+.bars div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0}
+.bars i{display:block;height:16px;border-radius:3px;background:var(--brass)}
+.bars.m i{background:var(--mud)}
+.bars span:last-child{text-align:right;font-weight:700}
+.mu{background:var(--card);border-radius:14px;padding:14px 18px}
+.mu .side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
+.mu .side+.side{border-top:1px solid var(--line)}
+.mu .pts{font-family:Cinzel,'Times New Roman',serif;font-size:32px;line-height:1;text-align:right}
+.mu .up .pts{color:var(--gold)}
+.mu .proj{grid-column:2;text-align:right;color:var(--mute);font-size:14px}
+.mu .lab{display:flex;justify-content:space-between;color:var(--mute);font:700 15px Manrope,system-ui,sans-serif}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tl span{background:var(--bg);border-radius:8px;padding:3px 9px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:14px 0}
+.stats b{display:block;font-family:Cinzel,'Times New Roman',serif;font-weight:400;font-size:28px;line-height:1.1}
+.stats span{color:var(--mute);font-size:14px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list li .yr{font-family:Cinzel,'Times New Roman',serif;font-size:22px;color:var(--mute)}
+.list li .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.throne{background:var(--brass);box-shadow:var(--plate);color:#2a1a08;text-shadow:0 1px 0 rgba(255,240,200,.45);border-radius:18px;padding:clamp(20px,4vw,40px)}
+.throne .k{color:#5a3d17}.throne .stats span{color:#5a3d17}
+.throne h2{font-size:clamp(44px,8vw,84px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin-top:28px}
+.yr4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}
+.yr4>div{background:var(--card);border-radius:10px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--line)}
+.yr4>.g{background:var(--brass);box-shadow:var(--plate);color:#2a1a08;text-shadow:0 1px 0 rgba(255,240,200,.45)}.yr4>.g .k,.yr4>.g .team{color:#5a3d17}
+.yr4>.m{background:#3a2a1c}
+.empty{color:var(--mute);padding:20px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts .sh{background:transparent;color:inherit;border:2px solid currentColor}
+.acts a{font-weight:700;margin-top:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+.rk{margin:14px 0 0;padding-left:1.6em;font-weight:700}.rk li{padding:2px 0}
+.nb{margin:0 0 8px;font-size:15px}.nb span{color:var(--mute);font-weight:700;display:inline-block;min-width:7.5em}
+.dl{list-style:none;padding:0;margin:8px 0 0;font-size:15px}.dl li{padding:4px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{background:var(--bg);border-radius:8px;padding:2px 9px;font-size:14px}
+.chips span.w{background:var(--brass);color:#2a1a08}
+.pt{background:var(--band);border-radius:14px;padding:16px 18px;margin:0 0 18px;max-width:780px}
+.pt .gm{font-family:Cinzel,'Times New Roman',serif;font-size:clamp(24px,4vw,32px);line-height:1.1;margin:4px 0 10px}
+.pt .mg{padding:8px 0;border-top:1px solid var(--line)}
+.pt .mh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pt .mh b{font-family:Cinzel,'Times New Roman',serif;font-weight:400;font-size:24px;color:var(--gold)}
+.pt .sc{margin:-4px 0 10px;font-weight:700;font-size:18px}
+.pt .pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pt .pl span{background:var(--card);border-radius:8px;padding:2px 9px;font-size:14px}
+.pt .pl span.bn{color:var(--mute);background:transparent;border:1px dashed var(--line)}
+.gw{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);max-width:780px}
+.gw .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:14px 0}
+.gw .sd{background:var(--bg);border-radius:12px;padding:14px}
+.gw .sd.pk{background:var(--brass);box-shadow:var(--plate);color:#2a1a08;text-shadow:0 1px 0 rgba(255,240,200,.45)}.gw .sd.pk .team,.gw .sd.pk .k{color:#5a3d17}
+.gw .sd .big{margin:6px 0 2px}
+.gw .x{font-family:Cinzel,'Times New Roman',serif;font-size:24px;color:var(--mute)}
+@media(max-width:560px){.gw .vs{grid-template-columns:1fr}.gw .x{text-align:center}}
+</style>
+<main class="band"><div class="wrap" id="view"><p class="empty">Loading…</p></div></main>
+
+<style>
+footer{background:var(--band);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<footer class="band"><div class="wrap"><span>The Shiva Bowl · official league site</span><span id="upd"></span></div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1 = n => n == null ? '–' : Number(n).toFixed(2);
+const CROWN = '<svg class="crown" viewBox="0 0 24 18" aria-label="Reigning champion"><path d="M1 4l5 5 6-8 6 8 5-5-2 13H3z" fill="#f4b942"/></svg>';
+let S = null, POSTS = [], P = {}, roy = {};
+
+const pn = (pid, opt = {}) => {
+  const p = P[pid]; if (!p) return '–';
+  const t = p.titles.length, crown = roy.pid === pid ? CROWN : '';
+  const chips = (t ? `<span class="chip s" title="Shiva titles">${t}× Shiva</span>` : '') +
+    (roy.sacko === pid ? '<span class="chip m" title="Holds the Sacko">Sacko</span>' : '');
+  return `<a class="pn" href="#managers" data-p="${esc(pid)}">${crown}${esc(p.name)}</a>${opt.plain ? '' : chips}`;
+};
+const P2 = id => P[id] ? P[id].name : '';
+const rec = x => `${x.w}-${x.l}${x.t ? '-' + x.t : ''}`;
+const pct = x => { const g = x.w + x.l + x.t; return g ? ((x.w + x.t / 2) / g * 100).toFixed(1) + '%' : '–'; };
+const bars = (rows, cls = '', fmt = v => v) => { const mx = Math.max(1, ...rows.map(r => r[1])); return `<div class="bars ${cls}">${rows.map(([h, v]) => `<div><span>${h}</span><i style="width:${v / mx * 100}%"></i><span>${fmt(v)}</span></div>`).join('')}</div>`; };
+const usd = v => v == null ? 'Not set' : v === 'rest' ? 'The rest of the pot' : '$' + Number(v).toLocaleString(undefined, {maximumFractionDigits: 2});
+const pic = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+const runs = ts => ts.reduce((o, t) => { const l = o.at(-1); if (l && l.name === t.name && l.b === t.season - 1) l.b = t.season; else o.push({name: t.name, a: t.season, b: t.season}); return o; }, []);
+const body = t => esc(t).split(/\n\s*\n/).map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('');
+
+const postCard = p => { const ims = p.images || (p.image ? [p.image] : []);
+  return `<article class="card post ${esc(p.kind)}" id="p-${esc(p.id)}"><span class="k">${esc(p.label)} · ${esc(p.season)}${p.week ? ' week ' + esc(p.week) : ''}</span>
+  <h3>${esc(p.title)}</h3>${ims.slice(0, 1).map(i => pic(i, p.title)).join('')}<p class="t">${esc(p.teaser)}</p>
+  <div class="b" hidden>${p.ranking ? `<ol class="rk">${p.ranking.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : ''}${body(p.body)}${ims.slice(1).map(i => pic(i, p.title)).join('')}</div>
+  <div class="acts"><button data-read>Read it</button><button class="sh" data-share="${esc(p.id)}">Share</button>${ims.length ? `<a href="${esc(ims[0])}" target="_blank" rel="noopener">Picture</a>` : ''}</div></article>`; };
+const foes = p => { const h = Object.entries(p.h2h).filter(([id, r]) => P[id] && r[0] + r[1] + r[2] >= 3).map(([id, r]) => [id, (r[0] + r[2] / 2) / (r[0] + r[1] + r[2]), r]);
+  if (h.length < 2) return '';
+  const nem = h.reduce((a, b) => b[1] < a[1] ? b : a), bag = h.reduce((a, b) => b[1] > a[1] ? b : a);
+  return `<p class="nb"><span>Nemesis</span>${pn(nem[0], {plain: 1})} ${nem[2][0]}-${nem[2][1]}<br><span>Punching bag</span>${pn(bag[0], {plain: 1})} ${bag[2][0]}-${bag[2][1]}</p>`; };
+
+const tm = iso => new Date(iso).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+const ptBox = g => `<section class="pt"><span class="k">${esc(g.label)} game · ${g.state === 'in' ? esc(g.detail || 'Live') : tm(g.kick)}</span>
+  <div class="gm">${esc(g.away_name || g.away)} at ${esc(g.home_name || g.home)}</div>
+  ${g.state === 'in' ? `<p class="sc">${esc(g.away)} ${esc(g.away_score ?? 0)} · ${esc(g.home)} ${esc(g.home_score ?? 0)}</p>` : ''}
+  ${g.managers.length ? g.managers.map(m => `<div class="mg"><div class="mh"><span>${pn(m.pid)} <span class="team">${esc(m.team)}</span></span><b>${f1(m.live)}</b></div><div class="pl">${m.players.map(p => `<span class="${p.start ? '' : 'bn'}">${esc(p.name)} · ${esc(p.pos)}${p.start ? '' : ' · bench'} · <b>${p.pts == null ? '–' : f1(p.pts)}</b></span>`).join('')}</div></div>`).join('')
+   : '<p class="team" style="margin:0">Nobody in The Shiva Bowl has a player in this one.</p>'}</section>`;
+const V = {
+ live(focus) {
+  let ps = POSTS.filter(p => p.kind !== 'draft-retro').slice(0, 12);
+  const f = focus && POSTS.find(p => p.id === focus);
+  if (f && !ps.includes(f)) ps = [f, ...ps];
+  return `<h2>Live from the league</h2><p class="lead">Roasts, royal decrees and the race for the Sacko. New posts land Tuesday morning after Monday night's games.</p>
+   <div id="pt">${(S.primetime || []).map(ptBox).join('')}</div>${(S.primetime || []).length ? '<p class="team" style="margin:-8px 0 18px">Starters count toward the manager total. Live points refresh about every 10 minutes.</p>' : ''}
+   ${ps.length ? ps.map(postCard).join('') : '<p class="empty">No posts yet. The first ones are written after the next finished week.</p>'}`;
+ },
+ gotw() {
+  const G = S.gotw, c = G && G.current;
+  if (!c) return `<h2>Shiva's game of the week</h2><p class="lead">When each fantasy week opens, the Shiva takes Yahoo's closest projected matchup and picks a winner.</p><p class="empty">No pick yet this season.</p>`;
+  const post = POSTS.find(p => p.id === c.id);
+  const st = {preevent: 'Not started', midevent: 'Live', postevent: 'Final'}[c.status] || '';
+  const res = c.result === 'right' ? 'The Shiva called it.' : c.result === 'wrong' ? 'The Shiva was wrong. It will not be discussed.' : c.result === 'push' ? 'A tie. Nobody wins.' : '';
+  const side = x => `<div class="sd ${x.pick ? 'pk' : ''}"><span class="k">${x.pick ? "Shiva's pick" : 'Passed over'}</span><div class="big">${f1(x.pts)}</div>${pn(x.pid)}<div class="team">${esc(x.team)}<br>Yahoo projection ${f1(x.proj)}</div></div>`;
+  const hist = G.history.filter(r => r.id !== c.id);
+  return `<h2>Shiva's game of the week</h2><p class="lead">Week ${c.week}${c.playoffs ? ', playoffs' : ''}. Yahoo's closest projected matchup. The Shiva has made its pick and the pick is locked. This season: ${G.record[0]}-${G.record[1]}.</p>
+   <section class="gw"><span class="k">${st}</span><div class="vs">${side(c.sides[0])}<span class="x">vs</span>${side(c.sides[1])}</div>${res ? `<p style="margin:0;font-weight:700">${res}</p>` : ''}</section>
+   ${post ? `<div style="margin-top:18px">${postCard(post)}</div>` : ''}
+   ${hist.length ? `<h3 style="margin-top:28px">Past picks</h3><ul class="list" style="margin-top:10px;max-width:780px">${hist.map(r => { const pk = r.sides.find(x => x.pick), ot = r.sides.find(x => !x.pick);
+     return `<li><span class="yr">${r.season === S.league.season ? 'W' + r.week : r.season}</span><span>${pn(pk.pid, {plain: 1})} over ${pn(ot.pid, {plain: 1})}<br><span class="team">${r.season} week ${r.week} · ${f1(pk.pts)} to ${f1(ot.pts)}</span></span><span class="v">${r.result === 'right' ? 'Right' : r.result === 'wrong' ? 'Wrong' : r.result === 'push' ? 'Tie' : 'Pending'}</span></li>`; }).join('')}</ul>` : ''}`;
+ },
+ throne() {
+  if (!roy.pid) return '<h2>The throne</h2><p class="empty">No champion on record yet.</p>';
+  const k = P[roy.pid], champs = S.seasons.filter(s => s.champion);
+  const count = {}; champs.forEach(s => count[s.champion.pid] = (count[s.champion.pid] || 0) + 1);
+  const cur = S.standings.find(t => t.pid === roy.pid);
+  return `<section class="throne"><div class="wrapx"><div><span class="k">${roy.fresh ? 'Newly crowned' : 'Reigning'} keeper of the Shiva · ${esc(roy.season)} champion</span>
+   <h2>Long live ${esc(k.name)}</h2><p style="font-size:19px;font-weight:600;margin:10px 0 0">Won it all with ${esc(roy.team)}. ${k.titles.length > 1 ? `Shiva number ${k.titles.length}: ${k.titles.join(', ')}.` : 'A first Shiva. History is watching.'}</p>
+   <div class="stats"><div><b>${k.titles.length}</b><span>Shivas</span></div><div><b>${rec(k)}</b><span>All-time record</span></div><div><b>${cur && !S.league.finished ? rec(cur) : (k.best_finish ?? '–')}</b><span>${cur && !S.league.finished ? S.league.season + ' record' : 'Best finish'}</span></div></div>
+   ${roy.previous && roy.previous !== roy.pid ? `<p style="margin:0">Dethroned: ${esc(P[roy.previous]?.name)}, who now bows like everyone else.</p>` : ''}</div>${roy.portrait ? `<img src="${esc(roy.portrait)}" alt="Royal portrait of ${esc(k.name)}">` : ''}</div></section>
+   <div class="cols"><div><h3>Line of succession</h3><ul class="list" style="margin-top:10px">${champs.map(s => `<li><span class="yr">${s.season}</span><span>${pn(s.champion.pid, {plain: 1})}<br><span class="team">${esc(s.champion.team)}</span></span><span class="v">over ${pn(s.runnerup?.pid, {plain: 1})}</span></li>`).join('')}</ul></div>
+   <div><h3>Dynasties</h3>${bars(Object.entries(count).sort((a, b) => b[1] - a[1]).map(([id, n]) => [pn(id, {plain: 1}), n]))}</div></div>`;
+ },
+ week() {
+  const w = S.week; if (!w || !w.matchups.length) return '<h2>This week</h2><p class="empty">No matchups this week.</p>';
+  const lab = m => m.consolation ? 'Consolation' : m.playoffs ? 'Playoffs' : 'Regular season';
+  const st = m => ({postevent: 'Final', midevent: 'Live', preevent: 'Not started'}[m.status] || m.status);
+  return `<h2>Week ${w.week}</h2><p class="lead">Live scores with Yahoo's projections. Refreshes hourly.</p><div class="grid">${w.matchups.map(m => {
+    const hi = Math.max(...m.teams.map(t => t.pts ?? -1));
+    return `<div class="mu"><div class="lab"><span>${lab(m)}</span><span>${st(m)}</span></div>${m.teams.map(t => `<div class="side ${t.pts === hi && hi > 0 ? 'up' : ''}"><div>${pn(t.pid)}<div class="team">${esc(t.team)}</div></div><div class="pts">${f1(t.pts)}</div><div class="proj">proj ${f1(t.proj)}</div></div>`).join('')}</div>`;
+  }).join('')}</div>`;
+ },
+ standings() {
+  return `<h2>${esc(S.league.season)} standings</h2><p class="lead">${S.league.finished ? 'Final order of finish.' : 'Current Yahoo rank.'}</p>
+  <table class="stack"><thead><tr><th>Rank</th><th>Manager</th><th>Team</th><th class="n">Record</th><th class="n">Points</th></tr></thead><tbody>
+  ${S.standings.map(t => `<tr class="${t.rank === 1 ? 'lead1' : ''}"><td>${t.rank ?? '–'}</td><td>${pn(t.pid)}</td><td>${esc(t.team)}</td><td class="n">${rec(t)}</td><td class="n">${f1(t.pf)}</td></tr>`).join('')}</tbody></table>`;
+ },
+ history() {
+  return `<h2>${S.seasons.length} seasons of The Shiva Bowl</h2><p class="lead">Every champion, every Sacko. Records follow the person through every team name.</p>
+  ${S.seasons.map(s => `<section style="margin:0 0 28px"><h3>${s.season}${s.finished ? '' : ' · in progress'}</h3><div class="yr4">
+    ${s.champion ? `<div class="g"><span class="k">Shiva champion</span><div>${pn(s.champion.pid, {plain: 1})}</div><div class="team">${esc(s.champion.team)}</div></div>` : ''}
+    ${s.runnerup ? `<div><span class="k">Runner-up</span><div>${pn(s.runnerup.pid, {plain: 1})}</div><div class="team">${esc(s.runnerup.team)}</div></div>` : ''}
+    ${s.regular_winner ? `<div><span class="k">Regular season #1</span><div>${pn(s.regular_winner.pid, {plain: 1})}</div><div class="team">${esc(s.regular_winner.team)}</div></div>` : ''}
+    ${s.top_scorer ? `<div><span class="k">Most points</span><div>${pn(s.top_scorer.pid, {plain: 1})}</div><div class="team">${f1(s.top_scorer.pts)}</div></div>` : ''}
+    ${s.sacko ? `<div class="m"><span class="k">The Sacko</span><div>${pn(s.sacko.pid, {plain: 1})}</div><div class="team">${esc(s.sacko.team)}</div></div>` : ''}
+   </div><details><summary>Full finish</summary><table class="stack"><thead><tr><th>Finish</th><th>Manager</th><th>Team</th><th class="n">Record</th><th class="n">Points</th></tr></thead><tbody>
+   ${s.teams.map(t => `<tr><td>${t.rank ?? '–'}</td><td>${pn(t.pid, {plain: 1})}</td><td>${esc(t.team)}</td><td class="n">${rec(t)}</td><td class="n">${f1(t.pf)}</td></tr>`).join('')}</tbody></table></details></section>`).join('')}`;
+ },
+ managers() {
+  return `<h2>The managers</h2><p class="lead">Everyone who has ever played in The Shiva Bowl, with every team name they've hidden behind.</p><div class="grid">${S.people.map(p => {
+   const h = Object.entries(p.h2h).filter(([id]) => P[id]).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1]));
+   const active = p.seasons.includes(S.league.season);
+   return `<div class="card" id="m-${esc(p.id)}"><h3>${pn(p.id, {plain: 1})}</h3><span class="k">${p.seasons.length} season${p.seasons.length > 1 ? 's' : ''} · ${p.seasons[0]}–${active ? 'now' : p.seasons.at(-1)}</span>
+    <div class="stats"><div><b>${p.titles.length}</b><span>Shivas</span></div><div><b>${p.sackos.length}</b><span>Sackos</span></div><div><b>${rec(p)}</b><span>${pct(p)} wins</span></div>
+    <div><b>${p.playoffs}</b><span>Playoff trips</span></div><div><b>${p.avg_finish ?? '–'}</b><span>Avg finish</span></div><div><b>${f1(p.best_week?.pts)}</b><span>Best week</span></div></div>
+    ${foes(p)}${p.titles.length ? `<p style="margin:0 0 6px;color:var(--gold)">Shiva: ${p.titles.join(', ')}</p>` : ''}${p.sackos.length ? `<p style="margin:0 0 6px;color:var(--mud)">Sacko: ${p.sackos.join(', ')}</p>` : ''}
+    <div class="tl">${runs(p.teams).map(r => `<span>${r.a === r.b ? r.a : r.a + '–' + String(r.b).slice(2)} ${esc(r.name)}</span>`).join('')}</div>
+    <details><summary>Head to head</summary><table><tbody>${h.map(([id, r]) => `<tr><td>${pn(id, {plain: 1})}</td><td class="n">${r[0]}-${r[1]}${r[2] ? '-' + r[2] : ''}</td></tr>`).join('')}</tbody></table></details></div>`;
+  }).join('')}</div>`;
+ },
+ records() {
+  const R = S.records;
+  const wk = r => `<li><span class="yr">${r.season}</span><span>${pn(r.pid, {plain: 1})}<br><span class="team">Week ${r.week}${r.playoffs ? ', playoffs' : ''} · ${esc(r.team)}</span></span><span class="v">${f1(r.pts)}</span></li>`;
+  const gm = r => `<li><span class="yr">${r.season}</span><span>${pn(r.win, {plain: 1})} over ${pn(r.lose, {plain: 1})}<br><span class="team">Week ${r.week} · ${f1(r.wpts)} to ${f1(r.lpts)}</span></span><span class="v">+${f1(r.margin)}</span></li>`;
+  const block = (t, rows, fn) => `<div><h3>${t}</h3><ul class="list" style="margin-top:10px">${rows.slice(0, 5).map(fn).join('')}</ul></div>`;
+  const most = (k, cls) => bars(S.people.filter(p => p[k].length).sort((a, b) => b[k].length - a[k].length).map(p => [pn(p.id, {plain: 1}), p[k].length]), cls);
+  return `<h2>The record book</h2><p class="lead">All-time, all seasons, every week of matchups on Yahoo.</p><div class="cols" style="margin-top:0">
+   <div><h3>Most Shivas</h3>${most('titles')}</div><div><h3>Most Sackos</h3>${most('sackos', 'm')}</div>
+   ${block('Highest weekly scores', R.high, wk)}${block('Lowest weekly scores', R.low, wk)}${block('Biggest blowouts', R.blowout, gm)}${block('Closest games', R.closest, gm)}
+   ${S.bench ? `<div><h3>Points left on the bench, ${S.bench.season}</h3>${bars(S.bench.season_total.slice(0, 12).map(r => [pn(r.pid, {plain: 1}), r.left]), 'm', f1)}</div>
+   <div><h3>Week ${S.bench.weeks[0].week}: benched too well</h3><ul class="list" style="margin-top:10px">${S.bench.weeks[0].rows.slice(0, 5).map(r => `<li><span class="yr">${r.cost_win ? 'L' : ''}</span><span>${pn(r.pid, {plain: 1})}<br><span class="team">${r.cost_win ? 'Lost, but the best lineup would have won. ' : ''}${r.best_bench ? esc(r.best_bench.name) + ' sat with ' + f1(r.best_bench.pts) : ''}</span></span><span class="v">${f1(r.left)}</span></li>`).join('')}</ul></div>` : ''}
+   ${block('Best seasons by points', R.season_pf, r => `<li><span class="yr">${r.season}</span><span>${pn(r.pid, {plain: 1})}<br><span class="team">${esc(r.team)}</span></span><span class="v">${f1(r.pts)}</span></li>`)}</div>`;
+ },
+ draft() {
+  const D = S.drafts;
+  if (!D || (!D.current && !D.busts.length)) return '<h2>The draft</h2><p class="empty">No draft results from Yahoo yet.</p>';
+  const row = p => `<li><span class="yr">${p.season}</span><span>${pn(p.pid, {plain: 1})} took <b>${esc(p.name)}</b> ${esc(p.pos)}<br><span class="team">Round ${p.round}, pick ${p.pick} · ${f1(p.pts)} points that season</span></span><span class="v">R${p.round}</span></li>`;
+  const c = D.current, by = {}, retro = POSTS.filter(p => p.kind === 'draft-retro').sort((a, b) => b.season - a.season);
+  (c ? c.picks : []).forEach(p => (by[p.pid] = by[p.pid] || []).push(p));
+  return `<h2>The draft</h2><p class="lead">Every Shiva Bowl draft on Yahoo since ${esc(S.league.first_season)}. Busts are early picks that flopped; steals are late picks that carried a team.</p>
+   ${c ? `<h3>${c.season} draft</h3><div class="grid" style="margin:12px 0 28px">${Object.entries(by).map(([pid, ps]) => `<div class="card"><h3>${pn(pid, {plain: 1})}</h3><ul class="dl">${ps.map(p => `<li><span>R${p.round} ${esc(p.name)} <span class="team">${esc(p.pos)}</span></span><span>${f1(p.pts)}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+   <div class="cols" style="margin-top:0"><div><h3>All-time busts</h3><ul class="list" style="margin-top:10px">${D.busts.map(row).join('')}</ul></div><div><h3>All-time steals</h3><ul class="list" style="margin-top:10px">${D.steals.map(row).join('')}</ul></div></div>
+   ${retro.length ? `<h3 style="margin-top:28px">Every draft, graded in hindsight</h3><div style="margin-top:12px">${retro.map(postCard).join('')}</div>` : ''}
+   ${D.classes.length ? `<h3 style="margin-top:28px">Best and worst draft classes</h3><ul class="list" style="margin-top:10px">${D.classes.map(k => `<li><span class="yr">${k.season}</span><span>Best: ${pn(k.best.pid, {plain: 1})} (${f1(k.best.pts)})<br>Worst: ${pn(k.worst.pid, {plain: 1})} (${f1(k.worst.pts)})</span><span class="v"></span></li>`).join('')}</ul>` : ''}`;
+ },
+ money() {
+  const M = S.money;
+  if (!M) return '<h2>Rules &amp; money</h2><p class="empty">No money settings yet.</p>';
+  const P = M.payouts || {}, c = M.current;
+  const L = [['champion', 'Shiva champion'], ['runner_up', 'Runner-up'], ['third', 'Third place'], ['regular_season_champ', 'Regular season champion'], ['most_points', 'Most regular-season points'], ['weekly_high', 'Weekly high score, weeks 1–14'], ['rivalry_2_wins', 'Rivalry: win 2 of 3'], ['rivalry_sweep', 'Rivalry: sweep all 3']];
+  const rv = r => `<li style="grid-template-columns:minmax(0,1fr) auto"><span>${pn(r.pids[0], {plain: 1})} vs ${pn(r.pids[1], {plain: 1})}<div class="chips">${r.results.map(x => `<span class="${x.winner ? 'w' : ''}">Wk ${x.week}: ${x.winner ? esc(P2(x.winner)) : x.met ? 'to play' : 'not matched'}</span>`).join('')}</div></span><span class="v">${{sweep: 'Sweep: ' + esc(P2(r.leader)), won: esc(P2(r.leader)) + ' wins it', clinched: esc(P2(r.leader)) + ' clinched', open: 'Open'}[r.status]}</span></li>`;
+  return `<h2>Rules &amp; money</h2><p class="lead">Money is tracked from ${esc(M.since)} on. Payouts from earlier seasons weren't recorded, but every champion and every final standing back to ${esc(S.league.first_season)} is in History.</p>
+   <div class="cols" style="margin-top:0"><div><h3>Payouts</h3><ul class="dl" style="margin-top:10px">${M.buy_in != null ? `<li><span>Buy-in</span><b>${usd(M.buy_in)}</b></li><li><span>The pot (${S.standings.length} managers)</span><b>${usd(M.buy_in * S.standings.length)}</b></li>` : ''}${L.map(([k, t]) => `<li><span>${t}</span><b>${usd(P[k])}</b></li>`).join('')}</ul></div>
+   ${c && c.earnings.length ? `<div><h3>${c.season} earnings so far</h3>${bars(c.earnings.map(r => [pn(r.pid, {plain: 1}), r.total]), '', usd)}</div>` : ''}</div>
+   ${c && c.prizes.length ? `<h3 style="margin-top:28px">Prizes decided</h3><ul class="dl" style="max-width:780px">${c.prizes.map(x => `<li><span>${esc(x.label)}: ${x.pids.map(id => pn(id, {plain: 1})).join(', ')} <span class="team">${esc(x.detail)}</span></span><b>${usd(x.amount)}</b></li>`).join('')}</ul>` : ''}
+   ${c && c.rivalries.length ? `<h3 style="margin-top:28px">Rivalries, weeks ${M.rivalry_weeks.join(', ')}</h3><ul class="list" style="margin-top:10px;max-width:780px">${c.rivalries.map(rv).join('')}</ul>` : ''}
+   ${c && c.weekly.length ? `<h3 style="margin-top:28px">Weekly high scores</h3><ul class="list" style="margin-top:10px;max-width:780px">${c.weekly.map(w => `<li><span class="yr">W${w.week}</span><span>${w.pids.map(id => pn(id, {plain: 1})).join(', ')}${w.pids.length > 1 ? ' <span class="team">(split)</span>' : ''}</span><span class="v">${f1(w.pts)}</span></li>`).join('')}</ul>` : ''}
+   ${M.all_time.length && S.seasons.filter(x => x.season >= M.since).length > 1 ? `<h3 style="margin-top:28px">All-time earnings since ${esc(M.since)}</h3>${bars(M.all_time.map(r => [pn(r.pid, {plain: 1}), r.total]), '', usd)}` : ''}
+   ${M.punishment ? `<section class="card" style="background:#3a2a1c;margin-top:28px;max-width:780px"><span class="k">The punishment</span><p style="margin:6px 0 0;font-size:18px">${esc(M.punishment)}</p></section>` : ''}
+   ${M.rules.length ? `<h3 style="margin-top:28px">League rules</h3><ul style="max-width:70ch">${M.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}`;
+ },
+ sacko() {
+  const sk = S.seasons.filter(s => s.sacko), last = sk[0];
+  const watch = !S.league.finished && S.league.week < S.league.playoff_start_week ? [...S.standings].sort((a, b) => (b.seed || b.rank || 0) - (a.seed || a.rank || 0)).slice(0, 3) : [];
+  return `<h2>The Sacko</h2><p class="lead">Last place in the regular season. No losers bracket, no way out, forever on the record.</p>
+   ${last ? `<section class="card" style="background:#3a2a1c"><span class="k">Current holder · ${last.season}</span><div class="big" style="margin:6px 0">${pn(last.sacko.pid, {plain: 1})}</div><p style="margin:0">Finished dead last with ${esc(last.sacko.team)}.</p></section>` : ''}
+   <div class="cols">${watch.length ? `<div><h3>Sacko watch, ${S.league.season}</h3><ul class="list" style="margin-top:10px">${watch.map(t => `<li><span class="yr">#${t.rank}</span><span>${pn(t.pid)}<br><span class="team">${esc(t.team)}</span></span><span class="v">${rec(t)}</span></li>`).join('')}</ul></div>` : ''}
+   <div><h3>Wall of shame</h3><ul class="list" style="margin-top:10px">${sk.map(s => `<li><span class="yr">${s.season}</span><span>${pn(s.sacko.pid, {plain: 1})}<br><span class="team">${esc(s.sacko.team)}</span></span><span class="v"></span></li>`).join('')}</ul></div>
+   <div><h3>Repeat offenders</h3>${bars(S.people.filter(p => p.sackos.length).sort((a, b) => b.sackos.length - a.sackos.length).map(p => [pn(p.id, {plain: 1}), p.sackos.length]), 'm')}</div></div>`;
+ }
+};
+
+// tab order follows the calendar: regular season, playoffs, then the off-season after the title game
+const ORDER = {
+  preseason: ['live', 'draft', 'gotw', 'week', 'money', 'throne', 'sacko', 'history', 'records', 'managers'],
+  regular: ['live', 'week', 'gotw', 'standings', 'money', 'sacko', 'throne', 'managers', 'history', 'draft', 'records'],
+  playoffs: ['live', 'week', 'gotw', 'throne', 'sacko', 'money', 'standings', 'history', 'managers', 'draft', 'records'],
+  offseason: ['live', 'throne', 'sacko', 'money', 'history', 'records', 'draft', 'managers', 'standings']
+};
+const phase = () => S.league.finished ? 'offseason' : S.league.preseason ? 'preseason' : S.league.week >= S.league.playoff_start_week ? 'playoffs' : 'regular';
+const arrange = () => {
+  const row = $('#tabs'), links = {};
+  row.querySelectorAll('a').forEach(a => { links[a.hash.slice(1)] = a; a.hidden = true; });
+  ORDER[phase()].forEach(k => { if (links[k]) { links[k].hidden = false; row.appendChild(links[k]); } });
+};
+const show = () => {
+  if (!S) return;
+  const v = (location.hash || '#live').slice(1), focus = v.startsWith('p-') ? v.slice(2) : null;
+  const key = V[v] && ORDER[phase()].includes(v) ? v : 'live';
+  document.querySelectorAll('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + key));
+  $('#view').innerHTML = key === 'live' ? V.live(focus) : V[key]();
+  const el = focus && document.getElementById('p-' + focus);
+  if (el) { el.querySelector('.b').hidden = false; el.querySelector('[data-read]').textContent = 'Close'; el.scrollIntoView({block: 'start'}); }
+};
+
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-read]');
+  if (r) { const b = r.closest('.post').querySelector('.b'); b.hidden = !b.hidden; r.textContent = b.hidden ? 'Read it' : 'Close'; return; }
+  const sh = e.target.closest('[data-share]');
+  if (sh) {
+    const p = POSTS.find(x => x.id === sh.dataset.share), url = location.href.split('#')[0] + '#p-' + p.id;
+    (navigator.share ? navigator.share({title: p.title, text: p.teaser, url}) : navigator.clipboard.writeText(url).then(() => { sh.textContent = 'Link copied'; }))
+      .catch(err => { if (err && err.name === 'AbortError') return; navigator.clipboard?.writeText(url).then(() => { sh.textContent = 'Link copied'; }).catch(() => {}); });
+    return;
+  }
+  const a = e.target.closest('a[data-p]');
+  if (a) { e.preventDefault(); const id = a.dataset.p; if (location.hash !== '#managers') { history.pushState(null, '', '#managers'); show(); }
+    document.getElementById('m-' + id)?.scrollIntoView({block: 'start'}); }
+});
+addEventListener('hashchange', show);
+// on game nights, quietly pull fresh numbers every 2 minutes and redraw only the primetime boxes
+setInterval(() => {
+  if (!S || !(S.primetime || []).length) return;
+  fetch('data/site.json', {cache: 'no-cache'}).then(r => r.json()).then(n => {
+    S.primetime = n.primetime || [];
+    const el = document.getElementById('pt');
+    if (el) el.innerHTML = S.primetime.map(ptBox).join('');
+  }).catch(() => {});
+}, 120000);
+addEventListener('popstate', show);
+
+Promise.all([fetch('data/site.json', {cache: 'no-cache'}).then(r => r.json()), fetch('data/posts.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => [])])
+ .then(([site, posts]) => {
+  S = site; POSTS = posts; S.people.forEach(p => P[p.id] = p); roy = S.royalty || {};
+  $('#sample').hidden = !S.sample;
+  if (S.header) { const h = $('.hero'); h.style.setProperty('--hp', `url("${encodeURI(S.header)}")`); h.classList.add('photo'); }
+  arrange();
+  const L = S.league, phase = L.finished ? 'season over' : L.week >= L.playoff_start_week ? 'playoffs' : 'regular season';
+  $('#meta').textContent = `${L.season} season · week ${L.week} · ${phase} · since ${L.first_season}`;
+  if (roy.pid) {
+    const k = P[roy.pid];
+    $('#king').innerHTML = esc(k.name);
+    $('#kingline').textContent = `${roy.season} champion with ${roy.team} · ${k.titles.length} Shiva${k.titles.length > 1 ? 's' : ''} all-time`;
+    $('#plate').textContent = `${String(k.name).toUpperCase()} · ${roy.season}`;
+  } else { $('#reign').hidden = true; }
+  $('#plate2').textContent = `${S.seasons.filter(s => s.champion).length} CHAMPIONS CROWNED`;
+  $('#upd').textContent = S.updated ? 'Updated ' + new Date(S.updated).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'}) : '';
+  show();
+ })
+ .catch(() => { $('#meta').textContent = 'No league data yet.'; $('#view').innerHTML = '<p class="empty">The site fills in after the first run of the Update Shiva Bowl job on GitHub.</p>'; });
+}
+</script>
+</body>
+</html>
