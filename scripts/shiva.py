@@ -731,6 +731,8 @@ def build():
     if cur_s:
         site["league"]["preseason"] = all(m["status"] == "preevent" for ms in cur_s["weeks"].values() for m in ms)
         site["league"]["drafted"] = os.path.exists(os.path.join(DRAFTS, f"{cur_s['season']}.json"))
+        site["league"].update(start_week=cur_s["start_week"], playoff_teams=cur_s["num_playoff_teams"],
+                              num_teams=cur_s["num_teams"], slots=cur_s.get("slots") or [])
     site["primetime"] = primetime_view(seasons)
     path = os.path.join(DATA, "site.json")
     old = load(path, {})
