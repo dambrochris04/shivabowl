@@ -115,6 +115,23 @@ def cmd_exchange(code, out):
 
 
 class Yahoo:
+    def check(self):
+        """On a 403, try a few Yahoo addresses and report what each says, to show where the block is."""
+        tests = [("fantasy JSON", API + "game/nfl?format=json"), ("fantasy XML", API + "game/nfl"),
+                 ("fantasy user", API + "users;use_login=1?format=json"),
+                 ("Yahoo profile", "https://api.login.yahoo.com/openid/v1/userinfo")]
+        for name, url in tests:
+            req = urllib.request.Request(url, headers={"Authorization": "Bearer " + self.access})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    print(f"Yahoo check, {name}: OK {r.status}")
+            except urllib.error.HTTPError as e:
+                body = e.read().decode(errors="replace")
+                m = re.search(r'"description"\s*:\s*"([^"]*)"|<description>([^<]*)', body)
+                print(f"Yahoo check, {name}: {e.code} {((m.group(1) or m.group(2)) if m else body[:120]).strip()}")
+            except Exception as e:
+                print(f"Yahoo check, {name}: {type(e).__name__}")
+
     def __init__(self, token_path):
         self.path = token_path
         tok = load(token_path, {})
@@ -122,6 +139,9 @@ class Yahoo:
             sys.exit("No Yahoo sign-in yet. Run the Connect Yahoo workflow first.")
         t = token_call({"grant_type": "refresh_token", "refresh_token": tok["refresh_token"]})
         self.access = t["access_token"]
+        # what Yahoo granted (names and scope only, never the token itself)
+        print(f"Yahoo token check: fields {sorted(t)}; scope {t.get('scope', '(not listed)')!r}; "
+              f"access token {len(self.access)} characters")
         if t.get("refresh_token") and t["refresh_token"] != tok["refresh_token"]:
             save(token_path, {"refresh_token": t["refresh_token"]})
             open(token_path + ".rotated", "w").close()
@@ -140,7 +160,10 @@ class Yahoo:
                 if e.code in (429, 500, 502, 503, 504, 999) and attempt < 4:
                     time.sleep(3 * 2 ** attempt)
                     continue
-                raise SystemExit(f"Yahoo said {e.code} for {path}: {e.read().decode(errors='replace')[:300]}")
+                msg = e.read().decode(errors="replace")[:300]
+                if e.code == 403:
+                    self.check()
+                raise SystemExit(f"Yahoo said {e.code} for {path}: {msg}")
             except urllib.error.URLError:
                 if attempt < 4:
                     time.sleep(3 * 2 ** attempt)
