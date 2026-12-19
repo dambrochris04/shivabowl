@@ -79,7 +79,13 @@ def basic_auth():
 
 
 def token_call(fields):
-    body = urllib.parse.urlencode({**fields, "redirect_uri": REDIRECT}).encode()
+    cid = os.environ.get("YAHOO_CLIENT_ID", "").strip()
+    sec = os.environ.get("YAHOO_CLIENT_SECRET", "").strip()
+    # safe hints for setup problems: lengths and shapes only, never the values
+    print(f"Yahoo app check: Client ID {len(cid)} characters, starts with dj0y: {cid.startswith('dj0y')}; "
+          f"Client Secret {len(sec)} characters, letters/numbers only: {sec.isalnum()}")
+    # Yahoo accepts the app's codes in the header; some accounts also need them in the body
+    body = urllib.parse.urlencode({**fields, "redirect_uri": REDIRECT, "client_id": cid, "client_secret": sec}).encode()
     req = urllib.request.Request(AUTH + "get_token", data=body, headers={
         "Authorization": basic_auth(),
         "Content-Type": "application/x-www-form-urlencoded"})
